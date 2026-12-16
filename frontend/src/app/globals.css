@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+ * Шрифт ALS Sirius подключается через next/font/local в src/app/layout.tsx:
+ * он кладёт @font-face с хешированными файлами и объявляет переменную
+ * --font-als-sirius на <html>. Здесь только используем её.
+ */
+
+@theme {
+  --font-sans: var(--font-als-sirius), "ALS Sirius", "Inter", ui-sans-serif,
+    system-ui, sans-serif;
+
+  --color-brand: #28be46;
+  --color-brand-hover: #30d952;
+  --color-brand-ink: #006b55;
+  --color-ink: #172c31;
+  --color-muted: #607378;
+  --color-line: #dfe7e8;
+  --color-tint: #e8f3ef;
+  --color-tint-strong: #d9e9e2;
+  --color-warn-bg: #fff3d8;
+  --color-warn-ink: #865800;
+  --color-page: #f9f9f9;
+  --color-head: #f8fafa;
+  --color-soft: #f5f8f6;
+  --color-danger: #ff4460;
+  --color-ghost: #aeaeae;
+
+  /* Палитра спикеров: цвет номера и подложка плашки (по кругу от 1 до 4). */
+  --color-speaker-1: #187a40;
+  --color-speaker-1-bg: #eaf5ed;
+  --color-speaker-2: #38689b;
+  --color-speaker-2-bg: #ebf1fa;
+  --color-speaker-3: #7854a1;
+  --color-speaker-3-bg: #f2ecf8;
+  --color-speaker-4: #996322;
+  --color-speaker-4-bg: #faf0df;
+
+  /* Метка «Задача» в транскрипции. */
+  --color-task-bg: #faf1de;
+  --color-task-ink: #8b5d17;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #000 #bcbcbc;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: #bcbcbc;
+  border-radius: 2.5px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 2.5px;
+}
+
+/*
+ * Пунктирная рамка со скруглёнными углами.
+ * У border-style: dashed нельзя задать ни длину штриха, ни толщину независимо
+ * от шага, а background-градиентами скругления не нарисовать. Поэтому рамку
+ * рисует SVG-прямоугольник внутри блока: штрихи и толщина задаются в пикселях
+ * и не искажаются при любом размере блока, углы скругляются через rx.
+ * Разметка: <svg class="dashed-frame"><rect class="dashed-frame__ring"/></svg>.
+ */
+.dashed-frame {
+  --dash-color: #000;
+  --dash-length: 14px;
+  --dash-gap: 9px;
+  --dash-width: 2px;
+  --dash-radius: 12px;
+}
+
+.dashed-frame__ring {
+  /* Сдвиг на половину толщины — штрих ложится ровно по краю блока. */
+  x: calc(var(--dash-width) / 2);
+  y: calc(var(--dash-width) / 2);
+  width: calc(100% - var(--dash-width));
+  height: calc(100% - var(--dash-width));
+  rx: var(--dash-radius);
+  fill: none;
+  stroke: var(--dash-color);
+  stroke-width: var(--dash-width);
+  stroke-dasharray: var(--dash-length) var(--dash-gap);
+}

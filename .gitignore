@@ -63,7 +63,7 @@ frontend/src/api/generated/
 # ============================================
 docs/.build/
 docs/site/
-public/
+docs/public/
 
 # ============================================
 # DOCKER / INFRA
