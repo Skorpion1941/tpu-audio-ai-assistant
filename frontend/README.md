@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# frontend
 
-## Getting Started
+Интерфейс «Диктофон.ТПУ» на Next.js (App Router) и Tailwind CSS 4.
 
-First, run the development server:
+## Команды
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # статический экспорт в out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`next start` для этой сборки не нужен: в `next.config.ts` включён
+`output: "export"`, поэтому `npm run build` сразу даёт готовый набор
+файлов в `out/` — его и раздаёт GitHub Pages.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Окружение
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Переменная              | Назначение                                                     |
+| ----------------------- | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`   | адрес backend; пусто — интерфейс показывает пустые списки       |
+| `NEXT_PUBLIC_BASE_PATH` | подкаталог сайта (`/tpu-audio-ai-assistant`); пусто — корень домена |
 
-## Learn More
+Обе переменные встраиваются в сборку, поэтому менять их нужно до `npm run build`.
+`NEXT_PUBLIC_BASE_PATH` дублирует `basePath` из `next.config.ts` и нужен
+обычным тегам (`<img>`) — их Next не переписывает.
 
-To learn more about Next.js, take a look at the following resources:
+## Устройство
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/` — маршруты: `/`, `/recordings` (экран записи по `?id=`), `/tmpaccess`.
+- `src/components/` — интерфейс, `src/lib/` — клиент backend, формат дат, аудиоплеер.
+- Статика из `public/` подключается через `assetPath()` из `src/lib/assetPath.ts`.

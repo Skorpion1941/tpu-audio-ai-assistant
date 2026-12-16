@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/assetPath";
+
 /**
  * Логотипы ТПУ из макета.
  * Знак — монохромный (чёрный + белый), поэтому живёт на зелёной шапке.
@@ -6,7 +8,7 @@
 export function TpuMark({ className }: { className?: string }) {
   return (
     <img
-      src="/logos/tpu-mark.svg"
+      src={assetPath("/logos/tpu-mark.svg")}
       alt=""
       aria-hidden="true"
       width={35}
@@ -32,7 +34,7 @@ export function HeaderLogo() {
 export function FooterLogo() {
   return (
     <img
-      src="/logos/tpu-logo.svg"
+      src={assetPath("/logos/tpu-logo.svg")}
       alt="Томский политехнический университет"
       width={271}
       height={72}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { LogOut, Search, User } from "lucide-react";
 import { HeaderLogo } from "@/components/Logo";
 import { CURRENT_USER_NAME } from "@/lib/currentUser";
@@ -38,9 +39,13 @@ export function SiteHeader({
   return (
     <header className="relative z-30 bg-brand">
       <div className="mx-auto flex h-12 max-w-[1920px] items-center gap-4 px-6">
-        <a href="/" className="shrink-0" aria-label="Диктофон.ТПУ — на главную">
+        <Link
+          href="/"
+          className="shrink-0"
+          aria-label="Диктофон.ТПУ — на главную"
+        >
           <HeaderLogo />
-        </a>
+        </Link>
 
         <form
           role="search"

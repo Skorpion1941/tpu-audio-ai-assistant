@@ -48,6 +48,8 @@ frontend/build/
 frontend/dist/
 frontend/.cache/
 frontend/.next/
+# Результат статического экспорта для GitHub Pages
+frontend/out/
 frontend/coverage/
 frontend/.eslintcache
 frontend/npm-debug.log*

@@ -11,11 +11,31 @@ type State =
   | { status: "ready"; record: RecordingDetail }
   | { status: "missing" };
 
-export function RecordingLoader({ id }: { id: string }) {
+/** Заглушка экрана записи: показывается, пока id из адреса ещё не прочитан. */
+export function RecordingSkeleton() {
+  return (
+    <div className="mx-auto w-full max-w-[1248px]" aria-busy="true">
+      <div className="h-[168px] animate-pulse bg-white" />
+      <div className="mt-3 grid gap-3 lg:grid-cols-[336px_minmax(0,1fr)]">
+        <div className="h-[420px] animate-pulse bg-white" />
+        <div className="h-[420px] animate-pulse bg-white" />
+      </div>
+      <p className="sr-only">Загрузка записи</p>
+    </div>
+  );
+}
+
+export function RecordingLoader({ id }: { id: string | null }) {
   const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
     let cancelled = false;
+
+    if (!id) {
+      setState({ status: "missing" });
+      return;
+    }
+
     const cached = recallRecording(id);
 
     // Запись, открытая в этом сеансе, показываем сразу — backend может
@@ -34,16 +54,7 @@ export function RecordingLoader({ id }: { id: string }) {
   }, [id]);
 
   if (state.status === "loading") {
-    return (
-      <div className="mx-auto w-full max-w-[1248px]" aria-busy="true">
-        <div className="h-[168px] animate-pulse bg-white" />
-        <div className="mt-3 grid gap-3 lg:grid-cols-[336px_minmax(0,1fr)]">
-          <div className="h-[420px] animate-pulse bg-white" />
-          <div className="h-[420px] animate-pulse bg-white" />
-        </div>
-        <p className="sr-only">Загрузка записи</p>
-      </div>
-    );
+    return <RecordingSkeleton />;
   }
 
   if (state.status === "missing") {

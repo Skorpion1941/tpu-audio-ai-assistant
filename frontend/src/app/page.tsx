@@ -133,7 +133,7 @@ export default function HomePage() {
   const openRecording = useCallback(
     (rec: Recording) => {
       rememberRecording(rec);
-      router.push(`/recordings/${encodeURIComponent(rec.id)}`);
+      router.push(`/recordings/?id=${encodeURIComponent(rec.id)}`);
     },
     [router],
   );
